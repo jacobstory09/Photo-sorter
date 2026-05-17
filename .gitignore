@@ -1,0 +1,8 @@
+# Session temp dirs
+uploads/
+
+# Local env (secrets)
+.env
+
+# Local cache
+app/__pycache__/

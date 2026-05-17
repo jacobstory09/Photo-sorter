@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Sorter – Listing vs Other</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Photo Sorter</h1>
+    </header>
+
+    <!-- Upload screen -->
+    <section id="upload-screen" class="screen">
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="file-input" accept="image/*" multiple hidden>
+        <p>Drop photos here or click to browse</p>
+      </div>
+      <div id="upload-progress-wrap" class="upload-progress-wrap hidden">
+        <progress id="upload-progress" value="0" max="100" aria-label="Upload progress"></progress>
+        <span id="upload-progress-label">0%</span>
+      </div>
+      <p id="upload-hint" class="hint">Accepts JPG, PNG, HEIC, GIF, WebP, BMP, TIFF</p>
+      <p id="upload-error" class="upload-error hidden" role="alert"></p>
+    </section>
+
+    <!-- Swipe screen -->
+    <section id="swipe-screen" class="screen hidden">
+      <div class="progress-bar">
+        <span id="progress-text">Photo 1 of N</span>
+        <span id="counts">Listing: 0, Other: 0</span>
+      </div>
+      <div class="photo-container">
+        <span class="swipe-label left">Other</span>
+        <div class="photo-wrapper" id="photo-wrapper">
+          <img id="current-photo" src="" alt="">
+        </div>
+        <span class="swipe-label right">Listing</span>
+      </div>
+      <p class="swipe-hint">Swipe or drag left/right, or use arrow keys</p>
+      <div class="swipe-actions">
+        <button type="button" id="btn-other">Other</button>
+        <button type="button" id="btn-listing">Listing</button>
+        <button type="button" id="btn-finish-later" class="text-btn">Finish later</button>
+      </div>
+    </section>
+
+    <!-- All done -->
+    <section id="done-screen" class="screen hidden">
+      <p id="done-message">All photos classified.</p>
+      <div class="done-actions">
+        <a href="/sort" class="btn" id="btn-view-listing">View &amp; sort Listing Photos</a>
+        <button type="button" id="btn-download">Download sorted photos</button>
+      </div>
+    </section>
+  </div>
+  <div id="photo-lightbox" class="photo-lightbox hidden" aria-hidden="true">
+    <img id="lightbox-photo" src="" alt="">
+    <button type="button" class="photo-lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

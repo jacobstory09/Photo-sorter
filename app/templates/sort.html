@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sort Listing Photos – Photo Sorter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Photo Sorter</h1>
+    </header>
+
+    <section id="listing-screen" class="screen">
+      <div class="listing-screen-header">
+        <h2>Listing Photos</h2>
+        <a id="download-link" href="/download" download="sorted_photos.zip" class="btn">Download zip</a>
+      </div>
+      <p class="hint">Drag to reorder, or drag photos to Other below. Drag from Other here to add to listing.</p>
+      <div id="listing-grid" class="listing-grid" data-section="listing"></div>
+      <h3 class="other-heading">Other</h3>
+      <p class="hint other-hint">Photos not in the listing. Drag here to remove from listing, or drag to Listing above to add.</p>
+      <div id="other-grid" class="other-grid" data-section="other"></div>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='sort.js') }}"></script>
+</body>
+</html>
